@@ -1,0 +1,236 @@
+Audio Emotion:
+==============
+Dataset Link: https://www.kaggle.com/datasets/ejlok1/cremad/data
+
+1. Load the Dataset 
+
+2. Label Extraction
+	- Parse audio file names to extract emotion labels and construct a dataframe containing emotion classes and corresponding file paths.
+
+3. Data Visualization
+	- Analyze the emotion class distribution using count plots to understand dataset balance.
+
+4. Audio Exploration
+Load sample audio files and visualize:
+	- Waveform
+	- Mel-spectrogram
+	- MFCC features
+
+5. Data Augmentation
+Enhance dataset diversity using audio augmentation techniques:
+	- Noise addition
+	- Time stretching
+	- Time shifting
+	- Pitch shifting
+
+6. Feature Extraction
+Extract discriminative audio features:
+	- Zero Crossing Rate (ZCR)
+	- Root Mean Square Energy (RMSE)
+	- Mel-Frequency Cepstral Coefficients (MFCC)
+Combine features from original and augmented audio samples.
+
+7. Feature Dataset Creation
+	- Iterate through all audio files, 
+	- extract features, 
+	- assign emotion labels, 
+	- store the resulting dataset in CSV format.
+
+8. Data Cleaning
+Handle missing values, remove inconsistencies, and prepare a clean feature dataset for modeling.
+
+9. Data Preparation
+	- Split the dataset into features (X) and labels (Y), 
+	- apply one-hot encoding, 
+	- perform train–test splitting, 
+	- normalize features using scaling techniques.
+
+10. Callbacks Configuration
+Configure training callbacks:
+	- EarlyStopping to prevent overfitting
+	- ReduceLROnPlateau to optimize learning rate adaptation
+
+11. Model Training
+	- KNN
+	- SVM
+	- LDA
+	- RDA
+	- Xgboost
+	- CNN
+	- DNN
+
+12. Model evaluation
+	- Metrics : Accuracy, Precision, Recall, F1-score, ROC-AUC
+	- Confusion matrix
+
+13. Model comparison
+	- Tables and graphs
+
+14. Model Saving
+	- Save trained models for deployment
+
+15. Performance Visualization
+	- Visualize and compare model performance using bar plots and graphs for all evaluation metrics.
+
+
+===================================================================================================================================
+
+Text Emotion:
+=============
+Dataset Link : https://github.com/lukasgarbas/nlp-text-emotion/blob/master/data/data_train.csv
+
+1. Load the dataset
+
+2. Data exploration
+	- Class distribution
+	- Sentence length
+	- Word clouds
+
+3. Text preprocessing
+	- Remove URLs, mentions, hashtags, emojis, punctuation
+	- Lowercasing and whitespace removal
+
+4. Label encoding
+	- LabelEncoder
+
+5. Data balancing
+	- Oversampling to balance classes
+
+6. Train–test split
+	- 80/20 split
+
+7. Tokenization
+	- Pretrained tokenizers(BERT, RoBERTa, ELECTRA)
+	- Max length = 128
+
+8. Model implementation
+	- BERT
+	- BiLSTM
+	- CNN-BiLSTM
+	- RoBERTa
+	- ELECTRA
+
+9. Model training
+	- Cross-entropy loss
+	- 5 epochs
+
+10. Model evaluation
+	- Metrics : Accuracy, Precision, Recall, F1-score, ROC-AUC
+	- Confusion matrix
+
+11. Model comparison
+	- Tables and graphs
+
+12. Explainable AI
+	- LIME
+	- SHAP
+
+12. Model saving
+	- Save trained models for deployment
+
+==========================================================================================================
+
+Face Emotion :
+==============
+
+Dataset Link: https://www.kaggle.com/datasets/samithsachidanandan/human-face-emotions
+
+1. Load Data
+
+   - Import images from dataset (class-wise folders)
+   - Split into training (80%) and validation (20%)
+
+2. Preprocess Data
+
+   - Resize images (128x128), convert to RGB
+   - Convert to NumPy arrays
+   - Apply one-hot encoding to labels
+
+3. Train Models
+
+   - Use pretrained models: 
+	- VGG16, 
+	- Xception, 
+	- ResNet50, 
+	- EfficientNetB0, 
+	- MobileNetV2
+   - Add custom classification layers (Dense + Dropout + Softmax)
+   - Compile with Adam optimizer and categorical crossentropy
+
+4. Model Training
+
+   - Train with validation data
+   - Use EarlyStopping and ReduceLROnPlateau
+
+5. Evaluation
+
+   - Calculate Accuracy, Precision, Recall, F1-score
+   - Generate confusion matrix and classification report
+
+6. Save Models
+
+   - Store trained models in "Models/" folder
+
+7. Compare Results
+
+   - Create table of all model performances
+   - Plot graphs for comparison
+
+8. Final Output
+
+   - Select best-performing model for deployment
+
+END
+
+
+
+Flask Deployment:
+=================
+* The frontend is developed using the Flask framework, with user registration and login functionality supported by an SQLite database.
+
+1. App Setup
+
+   * Initialize Flask app
+   * Create folders for uploads and plots
+
+2. Load Models
+
+   * Audio emotion model (CNN)
+   * Text emotion model (BERT)
+   * Face emotion model (EfficientNetB0)
+
+3. Text Emotion Detection
+
+   * Input text from user
+   * Clean and tokenize text
+   * Predict emotion using BERT
+   * Perform topic modeling
+
+4. Audio Emotion Detection
+
+   * Upload audio file
+   * Extract features (ZCR, RMSE, MFCC)
+   * Predict emotion using CNN
+   * Generate waveform & spectrogram
+
+5. Face Emotion Detection (Image)
+
+   * Upload image
+   * Preprocess image
+   * Predict emotion using EfficientNet
+   * Generate Grad-CAM heatmap
+
+6. Real-Time Face Detection
+
+   * Capture video from webcam
+   * Detect faces using Haar Cascade
+   * Predict emotion for each face
+   * Display live results
+
+7. Output Display
+
+   * Show emotion + confidence
+   * Display plots/images (if any)
+
+
+
